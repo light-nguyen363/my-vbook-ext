@@ -7,24 +7,37 @@ function execute(url) {
     let doc = response.html();
 
     let title = doc.select("h1.font-serif-reading").first().text().trim();
-    let contentEl = doc.select("div.reading-prose").first();
-    if (!contentEl || !contentEl.html().trim()) {
+    let blocks = doc.select("div.reading-prose");
+    if (blocks.size() === 0) {
         return Response.error("Không tìm thấy nội dung chương");
     }
 
-    contentEl.select("script, style, iframe, .ads").forEach(function (el) {
-        el.remove();
-    });
+    let parts = [];
+    for (let i = 0; i < blocks.size(); i++) {
+        let block = blocks.get(i);
+        block.select("script, style, iframe, .ads").forEach(function (el) {
+            el.remove();
+        });
 
-    // Remove duplicated chapter title heading inside reading-prose if present
-    let firstH1 = contentEl.select("h1").first();
-    if (firstH1 && title) {
-        let h1Text = firstH1.text().trim();
-        if (h1Text === title || h1Text.toLowerCase() === title.toLowerCase()) {
-            firstH1.remove();
+        // Remove duplicated chapter title heading inside the first block if present
+        if (i === 0 && title) {
+            let firstH1 = block.select("h1").first();
+            if (firstH1) {
+                let h1Text = firstH1.text().trim();
+                if (h1Text === title || h1Text.toLowerCase() === title.toLowerCase()) {
+                    firstH1.remove();
+                }
+            }
         }
+
+        let html = block.html().trim().replace(/^(?:\s*<p>\s*<\/p>\s*)+/gi, "");
+        if (html) parts.push(html);
     }
 
-    let content = contentEl.html();
+    let content = parts.join("\n");
+    if (!content) {
+        return Response.error("Không tìm thấy nội dung chương");
+    }
+
     return Response.success(content, title);
 }
