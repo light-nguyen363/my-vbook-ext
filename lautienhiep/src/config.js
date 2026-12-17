@@ -1,8 +1,8 @@
-let BASE_URL = "https://tienhieplauvn.vercel.app";
+let BASE_URL = "https://tienhieplau.vercel.app";
 try {
     if (DOMAIN) {
         let d = String(DOMAIN).trim().replace(/\/+$/, "");
-        if (d && !/^https?:\/\/(?:www\.)?lautienhiep\.vercel\.app$/i.test(d)) {
+        if (d && !/^https?:\/\/(?:www\.)?(?:lautienhiep|tienhieplauvn)\.vercel\.app$/i.test(d)) {
             BASE_URL = d;
         }
     }

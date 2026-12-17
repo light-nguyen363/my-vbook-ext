@@ -1,4 +1,4 @@
-# vBook Extension — Tiên Hiệp Lâu (`tienhieplauvn.vercel.app`)
+# vBook Extension — Tiên Hiệp Lâu (`tienhieplau.vercel.app`)
 
 ## Cách tạo JSON URL để cài vào vBook
 
