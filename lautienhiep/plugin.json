@@ -2,11 +2,11 @@
   "metadata": {
     "name": "Tiên Hiệp Lâu",
     "author": "vBook User",
-    "version": 4,
-    "source": "https://tienhieplau.vercel.app",
+    "version": 5,
+    "source": "https://lautienhiepvn.vercel.app",
     "description": "Đọc truyện tiên hiệp, huyền huyễn, kiếm hiệp và tu tiên trên Tiên Hiệp Lâu",
     "locale": "vi",
-    "regexp": "(https?://)?(www\\.)?(tienhieplau|tienhieplauvn|lautienhiep|tienhiep)\\.vercel\\.app/books/[^/]+/?",
+    "regexp": "(https?://)?(www\\.)?(lautienhiepvn|tienhieplau|tienhieplauvn|lautienhiep|tienhiep)\\.vercel\\.app/books/[^/]+/?",
     "type": "novel",
     "nsfw": false,
     "encrypt": false
@@ -23,7 +23,7 @@
   "config": {
     "DOMAIN": {
       "title": "Domain",
-      "default": "https://tienhieplau.vercel.app",
+      "default": "https://lautienhiepvn.vercel.app",
       "mode": "input",
       "format": "text"
     }
